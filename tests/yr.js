@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const SITE=path.join(__dirname,'..','site');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:1100}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('http://t.test/**',r=>{const f=path.join(SITE,decodeURIComponent(new URL(r.request().url()).pathname));if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f)});else r.abort();});
+await p.goto('http://t.test/index.html');await p.waitForTimeout(1500);
+const t0=Date.now();await p.click('#yrGo');await p.waitForFunction(()=>{const g=document.querySelector('#rpGo');return g&&!g.disabled;},null,{timeout:180000});
+const pg=await p.$$('#rpPrev .pg');console.log('pages',pg.length,'ms',Date.now()-t0,errs);
+console.log('overflow',await p.evaluate(()=>[...document.querySelectorAll('#rpPrev .pg .bd')].map((x,i)=>x.scrollHeight>x.clientHeight+2?i+1:0).filter(Boolean)));
+console.log(await p.evaluate(()=>{const c={};document.querySelectorAll('#rpPrev .pg').forEach(g=>{const n=g.querySelectorAll('.dy').length;c[n]=(c[n]||0)+1;});return c;}));
+for(const i of (process.argv[2]||'0,1,60,61').split(',').map(Number)) if(pg[i]) await pg[i].screenshot({path:`/tmp/yr${i+1}.png`});
+await b.close();})();

@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+await p.route('http://t.test/**',r=>{const f=path.join(require('path').join(__dirname,'..','site'),new URL(r.request().url()).pathname);if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html':f.endsWith('.wav')?'audio/wav':f.endsWith('.mp4')?'video/mp4':undefined});else r.abort();});
+await p.goto('http://t.test/index.html');await p.waitForTimeout(1500);
+await p.click('#snd');await p.waitForTimeout(12000);
+console.log(await p.evaluate(()=>[document.querySelector('#snd').getAttribute('aria-pressed'),document.querySelector('#snd span').textContent,document.querySelector('#bgv').paused,document.querySelector('#bgv').currentTime]),errs.filter(e=>!/fonts|Failed to load resource/.test(e)));
+await p.click('#snd');await p.waitForTimeout(500);
+console.log(await p.evaluate(()=>document.querySelector('#snd').getAttribute('aria-pressed')));
+await b.close();})();
