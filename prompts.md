@@ -32,13 +32,16 @@
 
 ## 쇼츠 그림·영상 (2027 정미년 표 쇼츠, 세로 9:16)
 
-표는 코드로 그리므로 그림은 **첫 2~3초 오프닝과 표 뒤 바탕**에만 쓴다. 생성기에서 **비율 9:16 세로**를 고른다. 아래 프롬프트 끝에 이 꼬리말을 붙인다(카드용 꼬리말의 3:4·오른쪽 여백만 바꿈):
+**규칙 (사용자 2026-12-12):** 가로(16:9) 영상을 쇼츠 앞에 붙이지 않는다. 가로를 세로 화면에 넣으면 위아래가 흐린 띠로 남아 보기 싫다. 쇼츠용 그림·영상 프롬프트는 **반드시 세로 9:16**으로 준다. 사용자에게 줄 때 "구글 플로우에서 화면 비율 **세로(9:16)** 를 고르세요"라고 꼭 같이 적는다. 세로가 아닌 영상을 받으면 쇼츠 앞에 붙이지 말고 세로로 다시 뽑아 달라고 한다.
+(2027 쇼츠 1·2는 받은 영상이 가로라 오프닝을 빼고 표 카드로만 냈다.)
 
-> traditional Korean ink wash painting with light color (sumukdamchae), on aged off-white hanji paper with visible fibers, restrained palette of black ink and soft grey washes with a single small vermilion accent, subject in the lower half, empty paper in the upper half for a title, elegant and quiet, no text, no letters, no watermark, no border, vertical 9:16
+꼬리말 (모든 쇼츠 프롬프트 끝에 붙임):
 
-| 쇼츠 | 이름 | 종류 | 프롬프트 |
+> traditional Korean ink wash painting with light color (sumukdamchae), on aged off-white hanji paper with visible fibers, restrained palette of black ink and soft grey washes with a single small vermilion accent, tall vertical portrait composition 9:16, the subject fills the middle of the tall frame, soft empty paper above and below, elegant and quiet, no text, no letters, no seal, no stamp, no watermark, no logo, no border
+
+| 쇼츠 | 이름 | 종류 | 프롬프트 (세로 9:16) |
 |---|---|---|---|
-| 1 일이 풀리는 띠 | jr_s1_horse | 그림 → 영상 | a spirited horse galloping across a misty plain toward distant ink mountains, mane and tail drawn in swift dry brush strokes, a small vermilion sun rising ahead of it |
-| 1 | (영상 움직임) | 영상 8초 | the horse gallops slowly forward, ink mist drifting, brush strokes of the mane flowing, the vermilion sun brightening slightly, very slow gentle camera push-in |
-| 2 통장이 털리는 끝자리 | jr_s2_jar | 그림 → 영상 | an old cracked celadon jar lying on its side, a stream of brass coins (yeopjeon) spilling out through the crack onto the paper, a few coins rolling away, one fallen vermilion peony petal beside it |
-| 2 | (영상 움직임) | 영상 8초 | coins slowly trickle out of the crack one by one and roll away, a thin ink wash spreads on the paper like water, the vermilion petal trembles, still camera |
+| 1 일이 풀리는 띠 | jr_s1_horse_v | 그림 → 영상 | a spirited horse galloping toward the viewer down a winding misty path, seen from the front at a slight angle, tall ink mountains rising behind it into the top of the frame, mane and tail drawn in swift dry brush strokes, a small vermilion sun above the peaks |
+| 1 | (영상 움직임) | 영상 8초 | the horse gallops slowly toward the camera, ink mist drifting up the tall frame, mane flowing, the vermilion sun brightening slightly, very slow gentle vertical tilt from the sun down to the horse |
+| 2 통장이 털리는 끝자리 | jr_s2_jar_v | 그림 → 영상 | an old cracked celadon jar standing upright on a low wooden shelf, a stream of brass coins (yeopjeon) pouring from the crack and falling down onto a pile on the paper below, a few coins rolling away at the bottom, one fallen vermilion peony petal beside the pile |
+| 2 | (영상 움직임) | 영상 8초 | coins slowly trickle from the crack and fall down the tall frame one by one, landing on the pile and rolling away, a thin ink wash spreads on the paper like water, the vermilion petal trembles, still camera |
