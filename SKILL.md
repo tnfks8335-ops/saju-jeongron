@@ -122,10 +122,10 @@ saju-jeongron/  (저장소 맨 위)
 ## 쇼츠 썸네일·영상 (2026-12-12 사용자)
 
 - **영상 쪽 자료는 운결 저장소 `claude/nifty-ptolemy-lwh5xf` 브랜치에 있다**: `사주정론/설정.md`(채널 설정), `사주정론/01_재다신약`·`02_원진궁합`(지난 편), 리모션 `remotion/src/jeongron/`(Hanji·HanjiLong·JrShorts·JrCard·JrThumb), `remotion/public/jeongron/`(한지·그림·할머니 halmeoni.jpg), `scripts/gugak.py`(대금 배경음악)·`sfx_jr.py`·`jr_nar.py`·`jr_mix.py`, `assets/sfx_jr/`. 영상 스킬은 이 저장소 `video/SKILL.md`.
-- 쇼츠 썸네일은 **그 리모션 틀을 그대로 쓴다**(따로 HTML로 흉내 내지 않음):
-  - **표 형식** = `JrCard`(표 카드 쇼츠, 첫 화면이 곧 썸네일). 낙관이 찍힌 뒤인 `--frame=30` 으로 뽑는다. 줄은 6~7개까지(12줄이면 칸이 넘침). 예: `shorts/props/s1_card.json`
-  - **후킹 형식** = `JrThumbV` + `bold`(진한 바탕, Black Han Sans 큰 글씨, 가운데 그림, 붉은 동그라미 숫자). 예: `shorts/props/s2_thumbV.json`
-  - 실행(그 브랜치 `remotion/` 에서): `npx remotion still JrCard out.png --frame=30 --props=s1_card.json` / `npx remotion still JrThumbV out.png --props=s2_thumbV.json`
+- **쇼츠 썸네일 = 후킹형 HTML 틀 `shorts/templates/hook_thumb.html` + `hook_render.js`** (사용자 확정 2026-12-12: "처음에 만든 이 썸네일이 더 마음에 들어. 글자도 더 선명하고 색도 더 진하다. 앞으로 이렇게, 색도 더 진하게"):
+  - 아주 진한 바탕 `#0b0705`, 진한 붉은 딱지·동그라미 `#b3140c`, 강조 노랑 `#ffcc00`, 굵은 고딕 Noto Sans KR 900(선명), 그림은 채도·대비를 올려(`saturate 1.3, contrast 1.15`) 가운데에, 오른쪽 붉은 동그라미(순위·띠/숫자·출생연도), 아래 한 줄, 맨 아래 「四柱正論 · 사주정론」.
+  - 실행: `node shorts/templates/hook_render.js shorts/2027_thumbs/hook_jobs.json` (jobs: out·img·pos·pill·l1·l2·s1·s2·badge[위·큰글씨·출생연도]·bot, `**강조**` 는 노랑). 끝나면 규격 검사 결과(「규격 OK」)를 찍는다.
+  - 리모션 `JrThumbV`(Black Han Sans·흐린 색)는 쇼츠 썸네일에 쓰지 않는다. 표 카드 `JrCard` 는 **쇼츠 영상**에 쓴다(첫 화면 `shorts/2027_thumbs/쇼츠1_표카드_첫화면.jpg`).
 - **규격:** 1080x1920, **중요한 것은 모두 y 270~1650 안**(유튜브 목록에서 위아래가 잘림). 만든 뒤 270·1650 선을 그어 확인한다.
-- 쇼츠 2개를 올리면 **하나는 표, 하나는 후킹 형식**으로 다르게 만든다.
+- 쇼츠 영상은 표 카드(JrCard), 쇼츠 썸네일은 위 후킹형으로 만든다(두 쇼츠 모두).
 - **쇼츠(썸네일·영상)에 할머니 얼굴 넣지 않는다 — 금지** (사용자 2026-12-12). 틀에서도 뺐다. 롱폼 썸네일은 해당 없음.
