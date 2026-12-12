@@ -5,7 +5,7 @@ description: "사주정론(四柱正論) 사주 풀이 아티팩트(웹 페이�
 
 # 사주정론(四柱正論) 아티팩트
 
-저장소: **`tnfks8335-ops/ungyeol-video`** 의 `saju-jeongron/` 폴더. 페이지 원본, 계산 엔진, 그림, 배너 영상, 도구, 점검 스크립트가 모두 여기 있다.
+저장소: **`tnfks8335-ops/saju-jeongron`** (2026-12-12 운결 저장소에서 따로 옮김). 페이지 원본, 계산 엔진, 그림, 배너 영상, 도구, 점검 스크립트, 쇼츠 썸네일(`shorts/`)이 모두 여기 있다.
 
 - 아티팩트 주소: https://claude.ai/artifact/X3v5CAnKUGfPAdiR6VrgBt
 - 아티팩트 slug: `f35a5ab3-41fb-44c9-95d2-398d494e88fb` (공개 범위: 본인만, `shared_live` 필요 없음)
@@ -14,7 +14,7 @@ description: "사주정론(四柱正論) 사주 풀이 아티팩트(웹 페이�
 ## 폴더
 
 ```
-saju-jeongron/
+saju-jeongron/  (저장소 맨 위)
   site/            ← 아티팩트에 그대로 올라가는 파일
     src.html       ← 고치는 곳(엔진 자리 /*@@ENGINE@@*/ /*@@ENGINE2@@*/ /*@@ENGINE3@@*/)
     engine.js      ← 운결 엔진 원본(engine/ungyeol_engine_raw.js) 3~347행: 만세력 SAJU.calc, analyze
@@ -26,6 +26,7 @@ saju-jeongron/
     v/main.mp4     ← 메인 배너 영상(소리 없음, 1080p, 10초 반복)
     v/main-poster.jpg
     v/sfx.wav      ← 배너 효과음(영상과 같은 길이 10.0417초, 끝↔처음 이어 붙임)
+  shorts/          ← 인스타·유튜브 쇼츠 썸네일(1080x1920)과 틀 thumb_template.html · render_thumbs.js
   tools/build.py   ← src.html + engine*.js → index.html
   tools/cover.py   ← 가로 그림을 3:4 카드 표지로
   tests/t8.js      ← 8개 탭을 1000px·390px로 눌러 보고 오류·가로 넘침 점검
