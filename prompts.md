@@ -29,3 +29,16 @@
 ## 메인 배너 영상
 
 사용자가 직접 만든 10초 영상(펼친 명리서와 벼루에 먹물 방울이 떨어지고 매화 꽃잎이 흩날림)을 1920x1080으로 잘라 썼다.
+
+## 쇼츠 그림·영상 (2027 정미년 표 쇼츠, 세로 9:16)
+
+표는 코드로 그리므로 그림은 **첫 2~3초 오프닝과 표 뒤 바탕**에만 쓴다. 생성기에서 **비율 9:16 세로**를 고른다. 아래 프롬프트 끝에 이 꼬리말을 붙인다(카드용 꼬리말의 3:4·오른쪽 여백만 바꿈):
+
+> traditional Korean ink wash painting with light color (sumukdamchae), on aged off-white hanji paper with visible fibers, restrained palette of black ink and soft grey washes with a single small vermilion accent, subject in the lower half, empty paper in the upper half for a title, elegant and quiet, no text, no letters, no watermark, no border, vertical 9:16
+
+| 쇼츠 | 이름 | 종류 | 프롬프트 |
+|---|---|---|---|
+| 1 일이 풀리는 띠 | jr_s1_horse | 그림 → 영상 | a spirited horse galloping across a misty plain toward distant ink mountains, mane and tail drawn in swift dry brush strokes, a small vermilion sun rising ahead of it |
+| 1 | (영상 움직임) | 영상 8초 | the horse gallops slowly forward, ink mist drifting, brush strokes of the mane flowing, the vermilion sun brightening slightly, very slow gentle camera push-in |
+| 2 통장이 털리는 끝자리 | jr_s2_jar | 그림 → 영상 | an old cracked celadon jar lying on its side, a stream of brass coins (yeopjeon) spilling out through the crack onto the paper, a few coins rolling away, one fallen vermilion peony petal beside it |
+| 2 | (영상 움직임) | 영상 8초 | coins slowly trickle out of the crack one by one and roll away, a thin ink wash spreads on the paper like water, the vermilion petal trembles, still camera |
