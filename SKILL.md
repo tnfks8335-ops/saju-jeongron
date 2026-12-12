@@ -119,10 +119,12 @@ saju-jeongron/  (저장소 맨 위)
 
 - 사용자는 한국어로, 쉬운 말로 이야기한다. 결과는 링크와 함께 짧게: 무엇을 바꿨는지, 무엇을 확인했는지, 확인 못 한 것은 그대로 말한다.
 
-## 쇼츠 썸네일 (2026-12-12 사용자)
+## 쇼츠 썸네일·영상 (2026-12-12 사용자)
 
-- **표 형식**(기본): 짙은 밤색 바탕 + 양옆 금색 이중 테두리, 노란 굵은 제목(#f4d27a), 미색 표 카드에 붉은 머리줄(#b3261e), 강조 줄은 연붉은(#f5d3cf)·먹색(#2c231d), 아래 「四柱正論 · 사주정론」과 붉은 낙관 「四柱正論」. 틀 `shorts/templates/table_thumb.html` + `table_render.js` (데이터는 json, 예: `table_jobs_2027.json`).
-  - 실행: `node shorts/templates/table_render.js shorts/templates/table_jobs_2027.json` (json 의 out 경로에 저장)
-- **후킹 형식**: 짙은 바탕, 붉은 딱지, 흰 큰 글씨 + 노란 강조 줄, 가운데 그림, 오른쪽 붉은 동그라미 딱지(순위·숫자·출생연도), 아래 한 줄. 틀 `shorts/templates/hook_thumb.html` (IMG 자리에 그림 파일).
-- **규격(꼭 지킴, 운결 세로 썸네일과 같은 기준):** 1080x1920. **글씨는 위에서 270px 아래부터** 시작한다(유튜브에서 위가 잘림). **표·그림·딱지·아래 문구는 y 1630(아래 15%) 위에서 끝낸다**(유튜브 목록에서 아래는 제목에 가려짐). 그 아래에는 「四柱正論 · 사주정론」·낙관만 둔다. 만든 뒤 270·1630 선을 그어 확인한다. 표 칸 글씨는 한 줄로(두 줄이 되면 표가 1630을 넘음).
+- **영상 쪽 자료는 운결 저장소 `claude/nifty-ptolemy-lwh5xf` 브랜치에 있다**: `사주정론/설정.md`(채널 설정), `사주정론/01_재다신약`·`02_원진궁합`(지난 편), 리모션 `remotion/src/jeongron/`(Hanji·HanjiLong·JrShorts·JrCard·JrThumb), `remotion/public/jeongron/`(한지·그림·할머니 halmeoni.jpg), `scripts/gugak.py`(대금 배경음악)·`sfx_jr.py`·`jr_nar.py`·`jr_mix.py`, `assets/sfx_jr/`. 영상 스킬은 이 저장소 `video/SKILL.md`.
+- 쇼츠 썸네일은 **그 리모션 틀을 그대로 쓴다**(따로 HTML로 흉내 내지 않음):
+  - **표 형식** = `JrCard`(표 카드 쇼츠, 첫 화면이 곧 썸네일). 낙관이 찍힌 뒤인 `--frame=30` 으로 뽑는다. 줄은 6~7개까지(12줄이면 칸이 넘침). 예: `shorts/props/s1_card.json`
+  - **후킹 형식** = `JrThumbV` + `bold`(진한 바탕, Black Han Sans 큰 글씨, 가운데 그림, 붉은 동그라미 숫자, 왼쪽 아래 할머니 동그란 얼굴). 예: `shorts/props/s2_thumbV.json`
+  - 실행(그 브랜치 `remotion/` 에서): `npx remotion still JrCard out.png --frame=30 --props=s1_card.json` / `npx remotion still JrThumbV out.png --props=s2_thumbV.json`
+- **규격:** 1080x1920, **중요한 것은 모두 y 270~1650 안**(유튜브 목록에서 위아래가 잘림). 만든 뒤 270·1650 선을 그어 확인한다.
 - 쇼츠 2개를 올리면 **하나는 표, 하나는 후킹 형식**으로 다르게 만든다.
