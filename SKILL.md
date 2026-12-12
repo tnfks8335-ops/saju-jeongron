@@ -118,3 +118,10 @@ saju-jeongron/  (저장소 맨 위)
 ## 이야기할 때
 
 - 사용자는 한국어로, 쉬운 말로 이야기한다. 결과는 링크와 함께 짧게: 무엇을 바꿨는지, 무엇을 확인했는지, 확인 못 한 것은 그대로 말한다.
+
+## 쇼츠 썸네일 (2026-12-12 사용자)
+
+- **표 형식**(기본): 짙은 밤색 바탕 + 양옆 금색 이중 테두리, 노란 굵은 제목(#f4d27a), 미색 표 카드에 붉은 머리줄(#b3261e), 강조 줄은 연붉은(#f5d3cf)·먹색(#2c231d), 아래 「四柱正論 · 사주정론」과 붉은 낙관 「四柱正論」. 틀 `shorts/templates/table_thumb.html` + `table_render.js` (데이터는 json, 예: `table_jobs_2027.json`).
+  - 실행: `node shorts/templates/table_render.js shorts/templates/table_jobs_2027.json` (json 의 out 경로에 저장)
+- **후킹 형식**: 짙은 바탕, 붉은 딱지, 흰 큰 글씨 + 노란 강조 줄, 가운데 그림, 오른쪽 붉은 동그라미 딱지(순위·숫자·출생연도), 아래 한 줄. 틀 `shorts/templates/hook_thumb.html` (IMG 자리에 그림 파일).
+- 쇼츠 2개를 올리면 **하나는 표, 하나는 후킹 형식**으로 다르게 만든다.
